@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Anniversary Mom & Dad</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+color:white;
+overflow:hidden;
+background: linear-gradient(-45deg,#ff758c,#ff7eb3,#ffb199,#ff6a88);
+background-size:400% 400%;
+animation:gradient 10s ease infinite;
+}
+
+@keyframes gradient{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.container{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:90%;
+max-width:400px;
+}
+
+h1{
+font-size:30px;
+text-shadow:0 0 10px white;
+}
+
+.photo{
+width:250px;
+border-radius:20px;
+box-shadow:0 0 25px rgba(255,255,255,0.8);
+margin:20px 0;
+}
+
+.cake{
+font-size:90px;
+cursor:pointer;
+transition:0.4s;
+}
+
+.cake:hover{
+transform:scale(1.2);
+}
+
+button{
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4d6d;
+font-weight:bold;
+cursor:pointer;
+}
+
+#message{
+display:none;
+font-size:22px;
+margin-top:20px;
+animation:fade 2s forwards;
+}
+
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+/* floating hearts */
+
+.heart{
+position:fixed;
+bottom:-10px;
+color:red;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+100%{transform:translateY(-100vh)}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8c4c5e.mp3">
+</audio>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+
+<h1>❤️ Happy Anniversary Mom & Dad ❤️</h1>
+
+<img src="parents.jpg" class="photo">
+
+<div class="cake" onclick="cutCake()">🎂</div>
+
+<button onclick="cutCake()">Cut the Cake</button>
+
+<div id="message">
+💖 Wishing you a lifetime of love and happiness 💖
+</div>
+
+</div>
+
+<script>
+
+function cutCake(){
+document.getElementById("message").style.display="block";
+launchFireworks();
+createHearts();
+}
+
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+
+function launchFireworks(){
+
+for(let i=0;i<120;i++){
+
+particles.push({
+x:canvas.width/2,
+y:canvas.height/2,
+vx:(Math.random()-0.5)*10,
+vy:(Math.random()-0.5)*10,
+life:100
+})
+
+}
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach((p,index)=>{
+
+p.x+=p.vx
+p.y+=p.vy
+p.life--
+
+ctx.beginPath()
+ctx.arc(p.x,p.y,3,0,Math.PI*2)
+ctx.fillStyle="white"
+ctx.fill()
+
+if(p.life<=0) particles.splice(index,1)
+
+})
+
+requestAnimationFrame(animate)
+
+}
+
+animate()
+
+function createHearts(){
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(20+Math.random()*20)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+},300)
+
+}
+
+</script>
+
+</body>
+</html>
